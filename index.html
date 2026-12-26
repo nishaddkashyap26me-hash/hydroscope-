@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydroscope flood early warning</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#overview"><span class="logo" aria-hidden="true">☂</span><span><b>Hydroscope</b><small>FLOOD EARLY WARNING</small></span></a>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search any city" aria-label="Search any city">
+    <datalist id="places"></datalist>
+    <button id="find" type="button">Search</button>
+    <a class="bell" href="#warnings" aria-label="Open warnings">🔔<i id="bellCount"></i></a>
+  </div>
+</header>
+<div class="shell">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main>
+    <div class="head">
+      <div>
+        <p class="eyebrow">● BENGALURU · SIMULATED STORM DATA</p>
+        <h1 id="title"></h1>
+        <p class="sub" id="subtitle"></p>
+      </div>
+      <div class="controls">
+        <label>Weather model <select id="model"></select></label>
+        <label>Scenario <select id="scenario"></select></label>
+        <label>Forecast hour <output id="hourOut">Now</output>
+          <input type="range" id="hour" min="0" max="24" step="1" value="0"></label>
+        <button id="play" type="button">▶ Play</button>
+      </div>
+    </div>
+    <div id="results" aria-live="polite"></div>
+    <p id="status" class="muted" role="status"></p>
+    <div id="livemap" class="card" hidden><iframe id="osm" title="Map of the selected city"></iframe></div>
+    <div id="view"></div>
+    <footer>Student prototype with simulated data. Decision support only. Follow official IMD / KSNDMC guidance.</footer>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
